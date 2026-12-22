@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IA Entrevistador</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 820px; margin: 2rem auto; padding: 0 1rem; background: #0f172a; color: #e2e8f0; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 1.25rem; margin-bottom: 1rem; }
+    input, select, textarea, button { width: 100%; padding: 0.65rem; margin-top: 0.4rem; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; box-sizing: border-box; }
+    button { background: #2563eb; border: none; font-weight: 600; cursor: pointer; margin-top: 0.8rem; }
+    button:hover { background: #1d4ed8; }
+    .msg { padding: 0.75rem; border-radius: 8px; margin-top: 0.75rem; }
+    .ia { background: #334155; }
+    .user { background: #1e40af; }
+    pre { background: #020617; padding: 0.75rem; border-radius: 6px; overflow-x: auto; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <h1>IA Entrevistador</h1>
+
+  <div class="card" id="setup">
+    <label>Vaga</label>
+    <input id="vaga" value="Desenvolvedor Backend" />
+    <label>Nível</label>
+    <select id="nivel">
+      <option>Júnior</option>
+      <option selected>Pleno</option>
+      <option>Sênior</option>
+    </select>
+    <label>Stack</label>
+    <input id="stack" value=".NET 8, C#, SQL Server" />
+    <button onclick="iniciar()">Iniciar Simulação</button>
+  </div>
+
+  <div class="card" id="sessao" style="display:none;">
+    <div id="chat"></div>
+    <textarea id="resposta" rows="4" placeholder="Digite sua resposta técnica..."></textarea>
+    <button onclick="enviarResposta()">Enviar Resposta</button>
+  </div>
+
+  <div class="card" id="avaliacao" style="display:none;">
+    <h3>Última Avaliação (Rubrica)</h3>
+    <pre id="rubricaJson"></pre>
+  </div>
+
+  <script>
+    const perguntas = [
+      "Como você identifica e corrige uma consulta lenta em SQL Server ou MySQL sem simplesmente adicionar índices aleatórios?",
+      "Em uma API backend, quais critérios você usa para decidir entre lógica no controller, service ou diretamente no banco?"
+    ];
+    let indice = 0;
+
+    function addMsg(texto, classe) {
+      const div = document.createElement("div");
+      div.className = `msg ${classe}`;
+      div.textContent = texto;
+      document.getElementById("chat").appendChild(div);
+    }
+
+    function iniciar() {
+      document.getElementById("setup").style.display = "none";
+      document.getElementById("sessao").style.display = "block";
+      addMsg(perguntas[indice], "ia");
+    }
+
+    function enviarResposta() {
+      const resp = document.getElementById("resposta").value.trim();
+      if (!resp) return;
+      addMsg(resp, "user");
+      document.getElementById("resposta").value = "";
+
+      // Simulação local da saída do Avaliador (substituir por fetch para sua API/backend)
+      const mockRubrica = {
+        pergunta_id: `Q${indice + 1}`,
+        nota_ponderada: resp.length > 80 ? 3.9 : 2.6,
+        acao_proxima: resp.length > 80 ? "AVANCAR" : "FOLLOW_UP",
+        feedback_curto: resp.length > 80
+          ? "Boa cobertura inicial; conecte com métricas e trade-offs."
+          : "Resposta curta. Detalhe o passo a passo técnico e os riscos envolvidos."
+      };
+
+      document.getElementById("avaliacao").style.display = "block";
+      document.getElementById("rubricaJson").textContent = JSON.stringify(mockRubrica, null, 2);
+
+      indice++;
+      if (indice < perguntas.length) {
+        addMsg(perguntas[indice], "ia");
+      } else {
+        addMsg("Simulação concluída! Revise os pontos apontados na rubrica.", "ia");
+      }
+    }
+  </script>
+</body>
+</html>

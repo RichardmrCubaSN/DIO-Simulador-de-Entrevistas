@@ -1,0 +1,40 @@
+{
+  "pergunta_id": "Q1",
+  "tema": "Modelagem SQL e Performance",
+  "resposta_resumo": "Explicou índices básicos, mas não mencionou plano de execução ou custo de escrita.",
+  "criterios": [
+    {
+      "nome": "Precisão Técnica",
+      "peso": 0.35,
+      "nota": 4,
+      "escala_max": 5,
+      "evidencia": "Definiu corretamente índice clusterizado vs. não-clusterizado."
+    },
+    {
+      "nome": "Profundidade e Trade-offs",
+      "peso": 0.30,
+      "nota": 2,
+      "escala_max": 5,
+      "evidencia": "Não citou impacto de índices em INSERT/UPDATE ou seletividade."
+    },
+    {
+      "nome": "Clareza e Comunicação",
+      "peso": 0.20,
+      "nota": 4,
+      "escala_max": 5,
+      "evidencia": "Resposta direta e bem organizada."
+    },
+    {
+      "nome": "Aplicação Prática",
+      "peso": 0.15,
+      "nota": 3,
+      "escala_max": 5,
+      "evidencia": "Deu exemplo simples, mas sem métrica ou ferramenta de diagnóstico."
+    }
+  ],
+  "nota_ponderada": 3.25,
+  "status": "ATENCAO",
+  "acao_proxima": "FOLLOW_UP",
+  "pergunta_followup": "Se essa tabela receber milhares de gravações por minuto, qual seria o risco de adicionar vários índices não-clusterizados e como você mediria se vale a pena mantê-los?",
+  "feedback_curto": "Boa base conceitual. Faltou conectar teoria ao custo real de escrita e análise de plano de execução."
+}
